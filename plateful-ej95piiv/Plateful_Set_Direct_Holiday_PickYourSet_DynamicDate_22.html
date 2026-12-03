@@ -58,7 +58,7 @@ html.done #stage{pointer-events:none}
 :root{--cbg:#11C956;--cbg2:#0B9F43;--cglow:rgba(17,201,86,.55)}
 .tg{position:absolute;inset:0;display:grid;grid-template-columns:repeat(1,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:9px}
 .tl{appearance:none;border:0;padding:0;cursor:pointer;transition:box-shadow .3s}
-.tl .ph{bottom:32px;height:auto;transition:transform .6s var(--ease)}
+.tl .ph{bottom:auto;height:calc(100% - 32px);transition:transform .6s var(--ease)}
 .tl .ct{padding:6px}
 .tl.on{box-shadow:0 0 0 3px var(--red2),0 10px 22px -10px rgba(80,30,10,.45)}
 .tl.on .ph{transform:scale(1.04)}
