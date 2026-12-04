@@ -200,7 +200,7 @@ var FX=(function(){
  var AC=null,M=null,NB=null;
  function unlock(){try{if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C();M=AC.createGain();M.gain.value=.6;M.connect(AC.destination);
    var n=AC.createBuffer(1,Math.floor(AC.sampleRate*.6),AC.sampleRate),d=n.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;NB=n;}
-   if(AC.state==='suspended')AC.resume();}catch(e){}}
+   if(AC.state==='suspended')AC.resume();startMusic();}catch(e){}}
  ['pointerdown','touchstart','mousedown'].forEach(function(t){document.addEventListener(t,unlock,{capture:true,passive:true});});
  function vis(v){try{if(AC){if(v)AC.resume();else AC.suspend();}}catch(e){}}
  document.addEventListener('visibilitychange',function(){vis(!document.hidden);});
@@ -221,6 +221,36 @@ var FX=(function(){
   creak:function(){tone('square',180+Math.random()*60,120,T(),.05,.05);},
   win:function(){var t=T();[1047,1319,1568,2093].forEach(function(f,i){bell(f,t+i*.085,1.2,.2);});bell(2637,t+.36,1.6,.15);for(var i=0;i<12;i++)bell(4200+Math.random()*2600,t+.42+i*.045,.3,.045);}
  };
+
+ var MG=null,mOn=false,mNext=0,mIdx=0,BEAT=60/138,MLVL=.22;
+ var NF={C3:130.81,D3:146.83,E3:164.81,F3:174.61,G3:196,A3:220,B3:246.94,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99,A5:880,C6:1046.5};
+ // Jingle Bells chorus (James Lord Pierpont, 1857, public domain): [note, beats]
+ var MEL=[['E5',1],['E5',1],['E5',2],['E5',1],['E5',1],['E5',2],['E5',1],['G5',1],['C5',1.5],['D5',.5],['E5',4],
+  ['F5',1],['F5',1],['F5',1.5],['F5',.5],['F5',1],['E5',1],['E5',1],['E5',.5],['E5',.5],['E5',1],['D5',1],['D5',1],['E5',1],['D5',2],['G5',2],
+  ['E5',1],['E5',1],['E5',2],['E5',1],['E5',1],['E5',2],['E5',1],['G5',1],['C5',1.5],['D5',.5],['E5',4],
+  ['F5',1],['F5',1],['F5',1.5],['F5',.5],['F5',1],['E5',1],['E5',1],['E5',.5],['E5',.5],['G5',1],['G5',1],['F5',1],['D5',1],['C5',4]];
+ var BAS=['C3','C3','C3','C3','F3','C3','D3','G3','C3','C3','C3','C3','F3','C3','G3','C3'];
+ var SEQ=[];(function(){var t=0;MEL.forEach(function(n){SEQ.push({b:t,f:NF[n[0]],d:n[1],k:'m'});t+=n[1];});
+  BAS.forEach(function(n,i){SEQ.push({b:i*4,f:NF[n],d:2,k:'b'});SEQ.push({b:i*4+2,f:NF[n]*1.5,d:2,k:'b'});});
+  for(var i=0;i<128;i++)SEQ.push({b:i*.5,k:i%2?'s':'S'});
+  SEQ.sort(function(a,b){return a.b-b.b;});})();
+ var LOOP=64;
+ function mbox(f,t,d){[[1,.5],[2,.16],[3,.06],[4.2,.03]].forEach(function(p){var o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f*p[0];
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(p[1],t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+Math.min(1.6,.5+d*BEAT)/p[0]);o.connect(g);g.connect(MG);o.start(t);o.stop(t+1.7);});}
+ function bass(f,t,d){var o=AC.createOscillator(),g=AC.createGain(),lp=AC.createBiquadFilter();o.type='triangle';o.frequency.value=f;lp.type='lowpass';lp.frequency.value=700;
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.26,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d*BEAT*.95);o.connect(lp);lp.connect(g);g.connect(MG);o.start(t);o.stop(t+d*BEAT);}
+ function sleigh(t,acc){var s=AC.createBufferSource(),bf=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NB;bf.type='highpass';bf.frequency.value=7000;
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(acc?.07:.035,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.09);s.connect(bf);bf.connect(g);g.connect(MG);s.start(t,Math.random()*.4);s.stop(t+.1);}
+ function sched(){if(!AC||AC.state!=='running')return;var ahead=AC.currentTime+.5;
+  while(mNext<ahead){var e=SEQ[mIdx%SEQ.length],loopN=Math.floor(mIdx/SEQ.length),t=mT0+(loopN*LOOP+e.b)*BEAT;
+   if(t>ahead)break;if(t>=AC.currentTime-.02){if(e.k==='m')mbox(e.f,t,e.d);else if(e.k==='b')bass(e.f,t,e.d);else sleigh(t,e.k==='S');}
+   mIdx++;var n=SEQ[mIdx%SEQ.length];mNext=mT0+(Math.floor(mIdx/SEQ.length)*LOOP+n.b)*BEAT;}}
+ var mT0=0;
+ function startMusic(){if(mOn||!AC)return;mOn=true;MG=AC.createGain();MG.gain.value=.0001;MG.connect(M);
+  MG.gain.setValueAtTime(.0001,AC.currentTime);MG.gain.exponentialRampToValueAtTime(MLVL,AC.currentTime+2.5);
+  mT0=AC.currentTime+.15;mIdx=0;mNext=mT0;setInterval(sched,120);sched();}
+ function duck(){if(!MG)return;var t=AC.currentTime;MG.gain.cancelScheduledValues(t);MG.gain.setValueAtTime(Math.max(.0001,MG.gain.value),t);
+  MG.gain.exponentialRampToValueAtTime(.05,t+.12);MG.gain.setValueAtTime(.05,t+1.4);MG.gain.exponentialRampToValueAtTime(MLVL,t+3.2);}
  function sfx(k,a){try{if(AC&&AC.state!=='closed'&&S[k])S[k](a);}catch(e){}}
  function buzz(p){try{if(navigator.vibrate)navigator.vibrate(p);}catch(e){}}
  var cv=null,cx=null,ps=[],run=false,last=0,COL=["#FF0000", "#FFFFFF", "#2D793A", "#FF6B6B", "#FFD54A"];
@@ -241,13 +271,13 @@ var FX=(function(){
    var kk=Math.floor(q*9);if(kk>k){k=kk;sfx('tick');}
    if(q<1)requestAnimationFrame(f);else{b.textContent=txt;b.classList.remove('fxpop');void b.offsetWidth;b.classList.add('fxpop');}}requestAnimationFrame(f);}
  function xy(el){var c=document.getElementById('card').getBoundingClientRect(),r=el.getBoundingClientRect(),k=360/c.width;return[(r.left+r.width/2-c.left)*k,(r.top+r.height/2-c.top)*k];}
- function celebrate(el,priceEl){var p=xy(el);sfx('win');buzz([30,40,70]);ring(p[0],p[1]);confetti(p[0],p[1]-30);setTimeout(function(){confetti(p[0],p[1]-60,50);},260);setTimeout(function(){count(priceEl);},300);}
+ function celebrate(el,priceEl){var p=xy(el);duck();sfx('win');buzz([30,40,70]);ring(p[0],p[1]);confetti(p[0],p[1]-30);setTimeout(function(){confetti(p[0],p[1]-60,50);},260);setTimeout(function(){count(priceEl);},300);}
  var hand=null;
  function showHand(x,y,mode){if(!hand){hand=document.createElement('div');hand.innerHTML='<svg viewBox="0 0 48 56"><path d="M18 4c2.8 0 4.6 2 4.6 4.8V25l2-.4c1-2.4 3.4-3 5.3-2.2 1.4-2.2 4-2.6 5.8-1.5 1.6-1.7 4.4-1.6 5.8.3 1.3 1.6 1.3 3.7 1.3 5.5v10.5c0 7.2-4.8 13.8-12.6 13.8h-4.2c-4.3 0-7.3-1.8-9.7-5.2L7.6 33.6c-1.6-2.5-.8-5 1.2-6.1 2-1.1 4.3-.4 5.8 1.7l-.1-20.4C14.5 6 16 4 18 4z" fill="#fff" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/></svg>';document.getElementById('card').appendChild(hand);}
   hand.style.left=x+'px';hand.style.top=y+'px';hand.className='fxhand '+(mode||'tap');}
  function hideHand(){if(hand)hand.className='fxhand gone';}
  var st=document.createElement('style');st.textContent="\n.fxring{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;z-index:47;pointer-events:none;box-shadow:0 0 0 3px #FF0000,0 0 30px #FF0000;animation:fxr .8s cubic-bezier(.2,.7,.3,1) forwards}\n@keyframes fxr{from{transform:scale(.2);opacity:1}to{transform:scale(18);opacity:0}}\n.fxhand{position:absolute;width:46px;height:54px;margin:-4px 0 0 -17px;z-index:46;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45));transition:opacity .3s}\n.fxhand svg{width:100%;height:100%;display:block}\n.fxhand.tap{animation:fxtap 1.1s ease-in-out infinite}\n@keyframes fxtap{0%,100%{transform:translate(12px,16px)}45%,58%{transform:translate(0,0) scale(.9)}}\n.fxhand.drag{animation:fxdrag 1.7s ease-in-out infinite}\n@keyframes fxdrag{0%{transform:translate(0,0);opacity:0}15%{opacity:1}70%{transform:translate(0,64px);opacity:1}100%{transform:translate(0,64px);opacity:0}}\n.fxhand.gone{opacity:0!important;animation:none}\n.fxpop{display:inline-block;animation:fxp .5s cubic-bezier(.3,1.8,.5,1)}\n@keyframes fxp{40%{transform:scale(1.35)}}\n.ptr{transform-origin:50% 0}.ptr.flick{animation:flk .14s ease-out}\n@keyframes flk{50%{transform:rotate(-16deg)}}\n.wh .disc{transition:none!important;will-change:transform}\n.wh .th{transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}\n.wh .th.won{transform:scale(1.18);box-shadow:0 0 0 4px #FF0000,0 0 26px #FF0000;z-index:2}\n.wh:active .hub,.drop:active{transform:scale(.94)}\n.bx:active{transform:scale(.94)}\n.sg.wob{animation:wob .5s cubic-bezier(.3,1.4,.5,1)}\n@keyframes wob{0%{transform:scale(1)}15%{transform:rotate(-9deg) scale(1.04)}40%{transform:rotate(8deg) scale(1.04)}65%{transform:rotate(-5deg)}85%{transform:rotate(2deg)}100%{transform:none}}\n";document.head.appendChild(st);
- return {sfx:sfx,buzz:buzz,confetti:confetti,celebrate:celebrate,showHand:showHand,hideHand:hideHand,count:count};})();
+ return {_st:function(){return [AC&&AC.state,mOn,mIdx]},sfx:sfx,buzz:buzz,confetti:confetti,celebrate:celebrate,showHand:showHand,hideHand:hideHand,count:count};})();
 
 (function(){var sg=document.getElementById('sg'),g=document.getElementById('glb'),n=0,fl=[];
  for(var i=0;i<46;i++){var f=document.createElement('i');g.appendChild(f);fl.push(f);}
