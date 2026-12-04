@@ -226,6 +226,7 @@ var FX=(function(){
   clunk:function(){var t=T();tone('sine',170,55,t,.2,.6);noise(t,.09,.3,'lowpass',1000,220,.7);},
   motor:function(d){var t=T(),o=AC.createOscillator(),bf=AC.createBiquadFilter(),g=AC.createGain();o.type='sawtooth';o.frequency.setValueAtTime(64,t);o.frequency.linearRampToValueAtTime(82,t+d);bf.type='lowpass';bf.frequency.value=520;
    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.1,t+.05);g.gain.setValueAtTime(.1,t+Math.max(.06,d-.06));g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(bf);bf.connect(g);g.connect(M);o.start(t);o.stop(t+d+.05);},
+  bang:function(){var t=T();noise(t,.5,.9,'lowpass',5000,300,.5);tone('sine',140,38,t,.35,.9);noise(t+.01,.12,.5,'highpass',2500,0,.7);},
   creak:function(){tone('square',180+Math.random()*60,120,T(),.05,.05);},
   win:function(){var t=T();[1047,1319,1568,2093].forEach(function(f,i){bell(f,t+i*.085,1.2,.2);});bell(2637,t+.36,1.6,.15);for(var i=0;i<12;i++)bell(4200+Math.random()*2600,t+.42+i*.045,.3,.045);}
  };
