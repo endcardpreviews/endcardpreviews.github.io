@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Eden &amp; Om — Holiday Endcards</title>
+<style>
+@font-face{{font-family:'Playfair Display';src:url('fonts/playfairdisplay_n4.woff2') format('woff2')}}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#F1ECE5;color:#272727;font-family:Helvetica,Arial,sans-serif;letter-spacing:.02em}
+#app{display:flex;height:100%}
+aside{width:330px;flex:none;padding:26px 22px;overflow:auto;background:#FFFFFF;border-right:1px solid #E2DDD6}
+h1{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:28px;letter-spacing:0;line-height:1}
+.intro{font-size:12.5px;line-height:1.55;margin:10px 0 16px;color:#5a5857}
+ol{list-style:none}
+li a{display:flex;gap:10px;padding:7px 8px;border-radius:6px;color:inherit;text-decoration:none;font-size:13px;line-height:1.35}
+li a span{color:#A09E99;font-variant-numeric:tabular-nums}
+li a.on{background:#28446D;color:#F9F7F4}li a.on span{color:#F9F7F4}
+.dt{margin-top:18px;font-size:12px}.dt b{display:block;font-weight:400;margin-bottom:6px;color:#5a5857}
+.dt button{font:inherit;border:1px solid #D6D0C8;background:#fff;border-radius:5px;padding:5px 8px;margin:0 4px 6px 0;cursor:pointer}
+.dt button.on{border-color:#28446D;color:#28446D}
+main{flex:1;display:flex;align-items:center;justify-content:center;gap:18px;padding:20px;min-width:0}
+#dev{flex:none;width:360px;height:640px;transform-origin:center center;box-shadow:0 18px 50px rgba(49,48,48,.25);border-radius:14px;overflow:hidden;background:#F9F7F4}
+#dev iframe{display:block;width:360px;height:640px;border:0}
+.nav{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#313030;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12);flex:none}
+@media (max-width:760px){aside{display:none}main{padding:0}#dev{border-radius:0;box-shadow:none}
+ .nav{position:fixed;top:50%;z-index:5;width:34px;height:34px;font-size:16px;opacity:.75}#prev{left:4px}#next{right:4px}}
+</style></head><body><div id="app">
+<aside><h1>Eden &amp; Om Holiday</h1>
+<p class="intro">10 holiday gifting endcards: 5 for bedding and 5 for loungewear, built on the site&rsquo;s Holiday Sale (30% off sitewide, free shipping $199+ and free returns). Eight are mini-games with sound, confetti and haptics (tap once to turn sound on); two are gift quizzes that go straight to the shop.</p>
+<ol><li><a href="#1" data-n="1"><span>01</span>Bamboo Sheet Set: Scratch the Frost</a></li><li><a href="#2" data-n="2"><span>02</span>Bamboo Duvet Cover: Pick Their Color</a></li><li><a href="#3" data-n="3"><span>03</span>Bamboo Comforter: Fluff the Comforter</a></li><li><a href="#4" data-n="4"><span>04</span>Bamboo Pillow Cases: Spin the Gift Wheel</a></li><li><a href="#5" data-n="5"><span>05</span>Bedding Gift Quiz: Who&#x27;s On Your List?</a></li><li><a href="#6" data-n="6"><span>06</span>Long Sleeve Bamboo Pajama Set: Unwrap the Gift</a></li><li><a href="#7" data-n="7"><span>07</span>Bamboo Slouchy PJs Set: Swipe the Colors</a></li><li><a href="#8" data-n="8"><span>08</span>Loungewear Gifts: Fill the Stocking</a></li><li><a href="#9" data-n="9"><span>09</span>Bamboo Pajama Nightshirt: Open the Advent Door</a></li><li><a href="#10" data-n="10"><span>10</span>Loungewear Gift Quiz: What&#x27;s Their Sleep Style?</a></li></ol>
+<div class="dt"><b>Preview the date line as</b><button data-q="" class="on">Today</button><button data-q="?promo-date=2026-12-24">Dec 24</button><button data-q="?promo-date=2027-01-05">After the holidays</button></div>
+</aside>
+<main><button class="nav" id="prev" aria-label="Previous">&#8249;</button><div id="dev"><iframe id="fr" title="Endcard"></iframe></div><button class="nav" id="next" aria-label="Next">&#8250;</button></main>
+</div>
+<script>
+var C=[{"f": "EdenAndOm_Holiday_BambooSheetSet_ScratchTheFrost_DynamicDate_01.html", "t": "Bamboo Sheet Set: Scratch the Frost", "h": ""}, {"f": "EdenAndOm_Holiday_BambooDuvetCover_PickTheirColor_DynamicDate_02.html", "t": "Bamboo Duvet Cover: Pick Their Color", "h": ""}, {"f": "EdenAndOm_Holiday_BambooComforter_FluffTheComforter_DynamicDate_03.html", "t": "Bamboo Comforter: Fluff the Comforter", "h": ""}, {"f": "EdenAndOm_Holiday_BambooPillowCases_SpinTheGiftWheel_DynamicDate_04.html", "t": "Bamboo Pillow Cases: Spin the Gift Wheel", "h": ""}, {"f": "EdenAndOm_Holiday_BeddingGiftQuiz_WhosOnYourList_DynamicDate_05.html", "t": "Bedding Gift Quiz: Who's On Your List?", "h": ""}, {"f": "EdenAndOm_Holiday_LongSleevePajamaSet_UnwrapTheGift_DynamicDate_06.html", "t": "Long Sleeve Bamboo Pajama Set: Unwrap the Gift", "h": ""}, {"f": "EdenAndOm_Holiday_SlouchyPJsSet_SwipeTheColors_DynamicDate_07.html", "t": "Bamboo Slouchy PJs Set: Swipe the Colors", "h": ""}, {"f": "EdenAndOm_Holiday_LoungewearGifts_FillTheStocking_DynamicDate_08.html", "t": "Loungewear Gifts: Fill the Stocking", "h": ""}, {"f": "EdenAndOm_Holiday_PajamaNightshirt_OpenTheAdventDoor_DynamicDate_09.html", "t": "Bamboo Pajama Nightshirt: Open the Advent Door", "h": ""}, {"f": "EdenAndOm_Holiday_LoungewearGiftQuiz_WhatsTheirSleepStyle_DynamicDate_10.html", "t": "Loungewear Gift Quiz: What's Their Sleep Style?", "h": ""}],cur=1,q='';
+var fr=document.getElementById('fr'),dev=document.getElementById('dev'),links=[].slice.call(document.querySelectorAll('li a'));
+function show(n){cur=((n-1+C.length)%C.length)+1;fr.src=C[cur-1].f+q;links.forEach(function(a){a.classList.toggle('on',+a.dataset.n===cur)});
+ if(location.hash!=='#'+cur)history.replaceState(null,'','#'+cur);}
+function fit(){var main=document.querySelector('main'),mob=innerWidth<=760,cs=getComputedStyle(main),
+  pad=parseFloat(cs.paddingTop)||0,availH=main.clientHeight-pad*2,s;
+  if(mob){s=Math.min(innerWidth/360,innerHeight/640);}
+  else{var navW=0;[].forEach.call(main.children,function(c){if(c!==dev)navW+=c.getBoundingClientRect().width+18;});
+   var availW=main.clientWidth-pad*2-navW;s=Math.max(1,Math.min(availH/640,availW/360,1.3));}
+  dev.style.transform='scale('+s+')';dev.style.margin=((640*s-640)/2)+'px '+((360*s-360)/2)+'px';}
+document.getElementById('prev').onclick=function(){show(cur-1)};document.getElementById('next').onclick=function(){show(cur+1)};
+links.forEach(function(a){a.onclick=function(e){e.preventDefault();show(+a.dataset.n)}});
+[].forEach.call(document.querySelectorAll('.dt button'),function(b){b.onclick=function(){q=b.dataset.q;
+ [].forEach.call(document.querySelectorAll('.dt button'),function(x){x.classList.toggle('on',x===b)});show(cur);}});
+addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1));if(n&&n!==cur)show(n)});
+addEventListener('resize',fit);fit();show(parseInt(location.hash.slice(1))||1);
+</script></body></html>
