@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-qa-type="quiz"><head><meta charset="utf-8">
+<html lang="en" data-qa-type="quiz"><head><meta charset="utf-8"><script src="mraid.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="robots" content="noindex">
 <meta name="ad.size" content="width=360,height=640">
@@ -128,11 +128,10 @@ html.done .lock,html.done .lock *{pointer-events:none!important}
 </div></div>
 <script>
 
-var LANDING="https://chocolate.com/collections/holiday-2026";
-function go(ev){if(ev&&ev.stopPropagation)ev.stopPropagation();
- if(typeof window.mraid!=='undefined'&&window.mraid&&typeof window.mraid.open==='function'){try{if(typeof clickTag!=='undefined'&&clickTag){window.mraid.open(clickTag);}else{window.mraid.open(LANDING);}return;}catch(e){}}
- try{if(window.ECG&&typeof window.ECG.open==='function'){window.ECG.open(LANDING);return;}}catch(e){}
- window.open(LANDING,'_blank');}
+var LANDING="";
+function go(ev,url){if(ev&&ev.stopPropagation)ev.stopPropagation();var U=(typeof url==='string'&&url)?url:LANDING;
+ if(typeof window.mraid!=='undefined'&&window.mraid&&typeof window.mraid.open==='function'){try{if(window.mraid.getState&&window.mraid.getState()==='loading'){window.mraid.addEventListener('ready',function(){window.mraid.open();});}else if(typeof clickTag!=='undefined'&&clickTag){window.mraid.open(clickTag);}else{window.mraid.open();}return;}catch(e){}}
+ var h=document.getElementById('hint');if(h){h.textContent='Opens the shop in the ad';}}
 document.getElementById('cta').addEventListener('click',go);
 document.getElementById('hit').addEventListener('click',go);
 var FINISHED=false;
@@ -163,6 +162,6 @@ function finish(msg){if(FINISHED)return;FINISHED=true;
 
 
 [].forEach.call(document.querySelectorAll('.ans'),function(a){a.addEventListener('click',function(e){e.stopPropagation();
- if(FINISHED)return;a.classList.add('on');finish();setTimeout(function(){go();},350);});});
+ if(FINISHED)return;a.classList.add('on');finish();go();});});
 
 </script></body></html>
