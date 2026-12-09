@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Owala Holiday endcards</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#F5ECE8;font:14px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#2D3640;overflow:hidden}
+#app{display:flex;height:100%}
+aside{width:340px;flex:0 0 340px;padding:22px 20px;overflow:auto;background:#fff;border-right:1px solid #eadfd9}
+aside h1{font-size:19px;letter-spacing:-.01em}
+aside p.sub{color:#6b6f75;font-size:12.5px;margin:4px 0 14px}
+aside ol{list-style:none;display:flex;flex-direction:column;gap:6px}
+aside li button{width:100%;display:flex;gap:10px;text-align:left;padding:9px 10px;border-radius:10px;border:1px solid transparent;background:none;font:inherit;color:inherit;cursor:pointer}
+aside li button:hover{background:#faf5f2}
+aside li button.on{background:#F5ECE8;border-color:#721C32}
+aside li b{font-size:12px;color:#721C32;padding-top:2px}
+aside li strong{display:block;font-size:13.5px}
+aside li em{display:block;font-style:normal;font-size:12px;color:#6b6f75}
+.date{margin-top:16px;padding-top:14px;border-top:1px solid #eee;font-size:12.5px;color:#6b6f75}
+.date input{margin-top:6px;font:inherit;padding:5px 8px;border:1px solid #ddd;border-radius:6px;color:#2D3640}
+.date button{font:inherit;padding:5px 9px;border:1px solid #ddd;border-radius:6px;background:#fff;cursor:pointer;margin-left:4px}
+#st{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:10px;min-width:0}
+#cap{font-weight:600;font-size:13px;color:#2D3640;text-align:center}
+#nav{display:flex;align-items:center;gap:14px}
+#nav button{width:38px;height:38px;border-radius:50%;border:0;background:#2D3640;color:#fff;font-size:18px;cursor:pointer}
+#dev{position:relative;width:360px;height:640px;flex:0 0 auto}
+#fr{width:360px;height:640px;border:0;display:block;transform-origin:0 0;border-radius:18px;box-shadow:0 18px 40px rgba(45,54,64,.22);background:#fff}
+@media (max-width:760px){
+  aside{display:none}#st{padding:0;gap:0}#cap{display:none}
+  #nav{position:fixed;left:0;right:0;top:50%;justify-content:space-between;padding:0 4px;pointer-events:none;z-index:5}
+  #nav button{pointer-events:auto;opacity:.55;width:34px;height:34px}#nav span{display:none}
+  #fr{border-radius:0;box-shadow:none}
+}
+</style></head><body><div id="app">
+<aside><h1>Owala &middot; Holiday endcards</h1><p class="sub">6 single-file mraid endcards, 360&times;640. Tap or click a concept; every card is playable.</p>
+<ol><li><button data-i="0"><b>01</b><span><strong>Crossbody Catch</strong><em>Pixel game from the site: drag the All-Day Crossbody, catch 6 essentials, dodge plastic. Ends on the real bag at $69.99.</em></span></button></li><li><button data-i="1"><b>02</b><span><strong>Who are you shopping for?</strong><em>Swipe the four gift-guide cards from the page (her, him, kids, teens); they settle into a 2x2 guide.</em></span></button></li><li><button data-i="2"><b>03</b><span><strong>Create gifts for any budget</strong><em>The page&#x27;s postage-stamp budget tiers; each tap lifts the stamp and adds a real pick and its price.</em></span></button></li><li><button data-i="3"><b>04</b><span><strong>Gifts they&#x27;ll never regift</strong><em>Three drinkware gifts under a holiday garland; each tap hangs a gift tag with its price.</em></span></button></li><li><button data-i="4"><b>05</b><span><strong>Bottle customization with personality</strong><em>The Custom page photo: tap each bottle to see how it was made (Engrave, Print, Color print), then the $10 price.</em></span></button></li><li><button data-i="5"><b>06</b><span><strong>Do more of what you love.</strong><em>Shop All: bottles, bags, tumblers and pets. Tap each tile to lift it and add its price.</em></span></button></li></ol>
+<div class="date">Preview the device date (promo-date):<br><input type="date" id="dt" min="2026-12-01" max="2027-01-31"><button id="dtc">Today</button></div></aside>
+<main id="st"><div id="cap"></div><div id="dev"><iframe id="fr" title="endcard"></iframe></div>
+<div id="nav"><button id="pv" aria-label="Previous">&#8249;</button><span id="ct"></span><button id="nx" aria-label="Next">&#8250;</button></div></main></div>
+<script>
+var F=["Owala_Holiday_AllDayCrossbody_CrossbodyCatch_DynamicDate_01.html", "Owala_Holiday_GiftGuide_SwipeWhoYoureShoppingFor_DynamicDate_02.html", "Owala_Holiday_GiftsAnyBudget_TapTheStamps_DynamicDate_03.html", "Owala_Holiday_NeverRegift_TagTheGifts_DynamicDate_04.html", "Owala_Holiday_CustomFreeSip_TapTheBottles_DynamicDate_05.html", "Owala_Holiday_ShopAll_TapTheTiles_DynamicDate_06.html"],T=[].slice.call(document.querySelectorAll('aside li button')),i=0,fr=document.getElementById('fr'),dev=document.getElementById('dev'),st=document.getElementById('st'),dt=document.getElementById('dt');
+function q(){return dt.value?'?promo-date='+dt.value:'';}
+function show(n,push){i=(n+F.length)%F.length;fr.src=F[i]+q();T.forEach(function(b,k){b.classList.toggle('on',k===i);});
+  document.getElementById('cap').textContent=T[i].querySelector('strong').textContent;document.getElementById('ct').textContent=(i+1)+' / '+F.length;
+  if(push!==false)history.replaceState(null,'','#'+(i+1));}
+function fit(){var mob=innerWidth<=760,s;
+  if(mob){s=Math.min(innerWidth/360,innerHeight/640);fr.style.width=(innerWidth/s)+'px';fr.style.height=(innerHeight/s)+'px';dev.style.width=innerWidth+'px';dev.style.height=innerHeight+'px';fr.style.transform='scale('+s+')';return;}
+  var pad=parseFloat(getComputedStyle(st).paddingTop)||0,gap=parseFloat(getComputedStyle(st).rowGap)||0,chrome=0;
+  [].forEach.call(st.children,function(c){if(c!==dev&&getComputedStyle(c).display!=='none')chrome+=c.getBoundingClientRect().height+gap;});
+  var availH=st.clientHeight-pad*2-chrome,availW=st.clientWidth-pad*2;s=Math.max(1,Math.min(availW/360,availH/640,1.25));
+  fr.style.width='360px';fr.style.height='640px';fr.style.transform='scale('+s+')';dev.style.width=(360*s)+'px';dev.style.height=(640*s)+'px';}
+T.forEach(function(b,k){b.addEventListener('click',function(){show(k);});});
+document.getElementById('pv').onclick=function(){show(i-1);};document.getElementById('nx').onclick=function(){show(i+1);};
+document.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1);});
+dt.onchange=function(){show(i);};document.getElementById('dtc').onclick=function(){dt.value='';show(i);};
+addEventListener('resize',fit);addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n)show(n-1,false);});
+var h=parseInt(location.hash.slice(1),10);show(h?h-1:0,false);fit();
+</script></body></html>
