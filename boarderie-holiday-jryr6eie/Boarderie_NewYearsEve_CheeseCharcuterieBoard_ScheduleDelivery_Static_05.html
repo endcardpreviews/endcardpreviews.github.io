@@ -76,7 +76,7 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
 #cta{color:var(--ink)}
 .step b{color:#F1DCA8}
 .gtape{position:absolute;left:50%;width:300vw;margin-left:-150vw;height:22px;background:linear-gradient(180deg,#EED39A,#D9B56C);overflow:hidden;box-shadow:0 3px 8px rgba(0,0,0,.35);z-index:2}
-.gtt{display:flex;white-space:nowrap;height:22px;align-items:center;animation:gtp 30s linear infinite;will-change:transform}
+.gtt{display:flex;width:max-content;white-space:nowrap;height:22px;align-items:center;animation:gtp 30s linear infinite;will-change:transform}
 .gtt span{flex:none;font-weight:700;font-size:10.5px;letter-spacing:.08em;color:#1B1710}
 @keyframes gtp{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 #cta{top:564px;height:44px;font-size:18px;box-shadow:0 6px 16px rgba(0,0,0,.45)}
@@ -133,6 +133,10 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
   });
   if(D.getAttribute('data-qa-type')==='tap'){setTimeout(function(){D.classList.add('done');},420);}
 })();
+
+(function(){function fill(){var ts=document.querySelectorAll('.tt,.gtt');for(var i=0;i<ts.length;i++){var tr=ts[i],sp=tr.children,need=tr.parentNode.offsetWidth+40;
+  if(!tr._u)tr._u=sp[0].textContent;var n=0;while(sp[0].offsetWidth<need&&n<40){sp[0].textContent+=tr._u;n++;}sp[1].textContent=sp[0].textContent;}}
+ fill();window.addEventListener('resize',fill);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fill);})();
 
 </script>
 </body>

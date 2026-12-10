@@ -140,6 +140,10 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
   if(D.getAttribute('data-qa-type')==='tap'){setTimeout(function(){D.classList.add('done');},420);}
 })();
 
+(function(){function fill(){var ts=document.querySelectorAll('.tt,.gtt');for(var i=0;i<ts.length;i++){var tr=ts[i],sp=tr.children,need=tr.parentNode.offsetWidth+40;
+  if(!tr._u)tr._u=sp[0].textContent;var n=0;while(sp[0].offsetWidth<need&&n<40){sp[0].textContent+=tr._u;n++;}sp[1].textContent=sp[0].textContent;}}
+ fill();window.addEventListener('resize',fill);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fill);})();
+
 (function(){var g=document.getElementById('gift'),D=document.documentElement,opened=false;
  function conf(){var cols=['#FFFFFF','#F3D9A0','#E2373F','#2E7D4F'];for(var i=0;i<34;i++){var c=document.createElement('i');c.className='cf';
    c.style.left=(150+Math.random()*60-30)+'px';c.style.top='262px';c.style.background=cols[i%4];g.parentNode.appendChild(c);
