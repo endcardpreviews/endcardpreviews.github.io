@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plateful · Get it by Christmas</title><style>
+body{margin:0;font-family:-apple-system,Helvetica,Arial,sans-serif;background:#f3efe9;color:#1f1f1f}
+header{position:sticky;top:0;z-index:5;background:#8A0F15;color:#fff;padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+header h1{font-size:17px;margin:0}header label{font-size:13px}select{font-size:13px;padding:4px}
+.g{display:flex;flex-wrap:wrap;gap:22px;padding:22px;justify-content:center}
+.c{width:360px}.c p{font-size:11px;margin:0 0 6px;word-break:break-all}.c a{color:#8A0F15;text-decoration:none;font-weight:700}
+.ph{width:360px;height:640px;border-radius:22px;overflow:hidden;border:6px solid #111;box-sizing:content-box;background:#000}
+iframe{width:360px;height:640px;border:0;display:block}
+</style></head><body><header><h1>Plateful · Get it by Christmas (order by Dec 17, ET)</h1>
+<label>Preview as of <select id="t"><option value="">Live (your clock)</option><option value="2026-12-15T10:00:00-05:00">Tue Dec 15, 10:00 ET</option><option value="2026-12-17T23:58:30-05:00">Thu Dec 17, 11:58:30 PM ET (about to hit 0)</option><option value="2026-12-18T09:00:00-05:00">Fri Dec 18 (after cutoff)</option></select></label>
+<span style="font-size:12px;opacity:.85">Tapping a card may open the Plateful site in a new tab. Add #N to the link to jump to card N.</span></header>
+<div class="g" id="g"></div><script>
+var C=[{"f": "1_plateful_cops_sip_20250911_02_lingyun_gamified_quiz.html", "n": "1_plateful_cops_sip_20250911_02_lingyun_gamified_quiz"}, {"f": "EC10v1_FWM_Y26W45_BFCMFWM_ApplovinTeam_NN.html", "n": "EC10v1_FWM_Y26W45_BFCMFWM_ApplovinTeam_NN"}, {"f": "EC14v6_CWS_Y26W46_BFCMClinicialsChoiceCWS_ApplovinTeam_NN.html", "n": "EC14v6_CWS_Y26W46_BFCMClinicialsChoiceCWS_ApplovinTeam_NN"}, {"f": "EC2v3_PAN_Y26W43_SalePanPlusGift_ApplovinTeam_NN.html", "n": "EC2v3_PAN_Y26W43_SalePanPlusGift_ApplovinTeam_NN"}, {"f": "EC31v4_BVS_Y26W48_HolidaySaleBVS_ApplovinTeam_NN.html", "n": "EC31v4_BVS_Y26W48_HolidaySaleBVS_ApplovinTeam_NN"}, {"f": "EC4v2_PAN_Y26W43_SpinWheelHalloweenSale_ApplovinTeam_NN.html", "n": "EC4v2_PAN_Y26W43_SpinWheelHalloweenSale_ApplovinTeam_NN"}, {"f": "Plateful_BVS_Sealer_Holiday_FreshnessChart_DynamicDate_02.html", "n": "Plateful_BVS_Sealer_Holiday_FreshnessChart_DynamicDate_02"}, {"f": "Plateful_JVS_Listicle_Holiday_4ReasonsToGift_DynamicDate_04.html", "n": "Plateful_JVS_Listicle_Holiday_4ReasonsToGift_DynamicDate_04"}, {"f": "Plateful_Pan_Health_Holiday_ToxicVsTitanium_DynamicDate_10.html", "n": "Plateful_Pan_Health_Holiday_ToxicVsTitanium_DynamicDate_10"}, {"f": "Plateful_Pan_Listicle_Holiday_WhoIsCookingQuiz_DynamicDate_18.html", "n": "Plateful_Pan_Listicle_Holiday_WhoIsCookingQuiz_DynamicDate_18"}, {"f": "Plateful_Set_Quiz_Holiday_HolidayMenu_DynamicDate_20.html", "n": "Plateful_Set_Quiz_Holiday_HolidayMenu_DynamicDate_20"}, {"f": "plateful_acsdan_sip_20260609_06_ecomm_product_card_human_none.html", "n": "plateful_acsdan_sip_20260609_06_ecomm_product_card_human_none"}],g=document.getElementById('g');
+function load(){var t=document.getElementById('t').value,q=t?'?now='+encodeURIComponent(t):'';g.innerHTML='';
+C.forEach(function(c,i){var d=document.createElement('div');d.className='c';d.id='c'+(i+1);
+d.innerHTML='<p><a href="'+c.f+q+'" target="_blank">'+(i+1)+'. '+c.n.replace(/</g,'&lt;')+'</a></p><div class="ph"><iframe loading="lazy" src="'+c.f+q+'"></iframe></div>';g.appendChild(d);});
+var m=/#(\d+)/.exec(location.hash);if(m){var e=document.getElementById('c'+m[1]);if(e)e.scrollIntoView();}}
+document.getElementById('t').onchange=load;load();
+</script></body></html>
