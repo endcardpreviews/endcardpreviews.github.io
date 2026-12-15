@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Musely endcards: new patient offer</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;background:#F4F6F7;font-family:Inter,Helvetica,Arial,sans-serif;color:#393734}
+.app{display:flex;height:100%}
+aside{width:340px;flex:0 0 340px;padding:28px 24px;overflow:auto;border-right:1px solid #C7C0B8}
+h1{font-family:Georgia,serif;font-weight:400;font-size:24px}p{font-size:13px;line-height:19px;color:#7A6F64;margin:8px 0 18px}
+ul{list-style:none}li a{display:block;padding:10px 12px;border-radius:8px;color:inherit;text-decoration:none;font-size:14px}
+li a b{color:#7A6F64;margin-right:6px}li a.on{background:#393734;color:#F4F6F7}li a.on b{color:#C7C0B8}
+.st{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:12px}
+.dev{background:#111;border-radius:34px;padding:12px;box-shadow:0 10px 40px rgba(0,0,0,.18)}
+iframe{display:block;border:0;border-radius:22px;background:#F4F6F7}
+.nav{display:flex;gap:10px;align-items:center;font-size:13px}.nav button{width:40px;height:40px;border-radius:50%;border:1px solid #C7C0B8;background:#fff;font-size:18px;cursor:pointer}
+@media (max-width:760px){aside{display:none}.st{padding:0;gap:0}.dev{padding:0;border-radius:0;box-shadow:none}iframe{border-radius:0}
+.nav{position:fixed;bottom:10px;left:0;right:0;justify-content:space-between;padding:0 10px;pointer-events:none}.nav button{pointer-events:auto;opacity:.85}.nav span{display:none}}
+</style></head><body><div class="app">
+<aside><h1>Musely</h1><p>8 endcards for the Spot Cream, the Sleep Well Cream and the Musely Blueprint. Every card carries the new patient offer with a countdown to the viewer's local midnight.</p><ul id="ls"><li><a href="#1" data-i="0"><b>01</b> The Spot Cream: before & after</a></li><li><a href="#2" data-i="1"><b>02</b> The Spot Cream: real patients</a></li><li><a href="#3" data-i="2"><b>03</b> The Spot Cream: quiz</a></li><li><a href="#4" data-i="3"><b>04</b> The Spot Cream: results</a></li><li><a href="#5" data-i="4"><b>05</b> The Sleep Well Cream: concerns</a></li><li><a href="#6" data-i="5"><b>06</b> The Sleep Well Cream: reviews</a></li><li><a href="#7" data-i="6"><b>07</b> The Musely Blueprint: sets</a></li><li><a href="#8" data-i="7"><b>08</b> The Musely Blueprint: pick your age</a></li></ul></aside>
+<div class="st" id="st"><div class="dev" id="dev"><iframe id="fr" title="endcard"></iframe></div>
+<div class="nav"><button id="pv" aria-label="Previous">&lsaquo;</button><span id="lb"></span><button id="nx" aria-label="Next">&rsaquo;</button></div></div></div>
+<script>
+var F=[["Musely_NewPatient_SpotCream_DragTheSlider_DynamicDate_01", "The Spot Cream: before & after"], ["Musely_NewPatient_SpotCream_SwipeThePatients_DynamicDate_02", "The Spot Cream: real patients"], ["Musely_NewPatient_SpotCream_DarkSpotQuiz_DynamicDate_03", "The Spot Cream: quiz"], ["Musely_NewPatient_SpotCream_ScratchToReveal_DynamicDate_04", "The Spot Cream: results"], ["Musely_NewPatient_SleepWellCream_TapTheConcerns_DynamicDate_05", "The Sleep Well Cream: concerns"], ["Musely_NewPatient_SleepWellCream_SwipeTheReviews_DynamicDate_06", "The Sleep Well Cream: reviews"], ["Musely_NewPatient_Blueprint_TapTheSets_DynamicDate_07", "The Musely Blueprint: sets"], ["Musely_NewPatient_Blueprint_AgeQuiz_DynamicDate_08", "The Musely Blueprint: pick your age"]],i=0,fr=document.getElementById('fr'),st=document.getElementById('st'),dev=document.getElementById('dev');
+function size(){var m=innerWidth<=760;var pad=m?0:parseFloat(getComputedStyle(st).paddingTop)*2,gap=m?0:parseFloat(getComputedStyle(st).rowGap)||0,chrome=0;
+ if(!m)[].forEach.call(st.children,function(c){if(c!==dev)chrome+=c.getBoundingClientRect().height+gap;});
+ var devPad=m?0:24,aH=st.clientHeight-pad-chrome-devPad,aW=st.clientWidth-(m?0:40)-devPad;
+ var w=Math.min(aW,aH*9/16);if(!m)w=Math.max(360,w);if(m){w=innerWidth;fr.style.height=innerHeight+'px';fr.style.width=w+'px';return;}
+ fr.style.width=w+'px';fr.style.height=(w*16/9)+'px';}
+function go(n){i=(n+F.length)%F.length;fr.src=F[i][0]+'.html'+location.search;document.getElementById('lb').textContent=(i+1)+' / '+F.length+'  '+F[i][1];
+ [].forEach.call(document.querySelectorAll('#ls a'),function(a,k){a.classList.toggle('on',k==i);});if(location.hash!='#'+(i+1))history.replaceState(null,'','#'+(i+1)+location.search.replace(/^/,''));}
+document.getElementById('pv').onclick=function(){go(i-1);};document.getElementById('nx').onclick=function(){go(i+1);};
+[].forEach.call(document.querySelectorAll('#ls a'),function(a,k){a.onclick=function(e){e.preventDefault();go(k);};});
+addEventListener('resize',size);size();var h=parseInt(location.hash.slice(1));go(h>0?h-1:0);
+</script></body></html>
