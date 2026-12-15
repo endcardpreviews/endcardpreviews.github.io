@@ -11,8 +11,12 @@ body { background-color: #000; overflow: hidden; }
     top: 0; left: 0;
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
     display: block;
+}
+/* preview parity with the other approved cards: on phones taller than 16:9, letterbox to a 9:16 box */
+@media (orientation: portrait) and (max-aspect-ratio: 9/16) {
+  #vid { top: 50%; height: calc(100vw * 16 / 9); transform: translateY(-50%); }
 }
 </style>
 <script src="mraid.js"></script>
