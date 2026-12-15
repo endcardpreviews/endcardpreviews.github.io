@@ -60,6 +60,9 @@ html.done #hint{visibility:hidden}
 .photo>img{width:100%;height:100%;object-fit:cover}
 .chip{background:#fff;border-radius:calc(var(--u)*2.6);padding:.62em .9em .52em;font-size:clamp(11px,calc(var(--u)*3.8),19px);line-height:1.15;box-shadow:0 calc(var(--u)*.8) calc(var(--u)*3) rgba(0,0,0,.12)}
 .chip b{font-family:WR;font-weight:400}
+.offer{display:inline-flex;align-items:center;gap:.22em;background:#C30016;color:#fff;font-family:WB;font-weight:700;border-radius:calc(var(--u)*1.2);padding:.12em .42em .1em;transform:rotate(-3deg);font-size:clamp(20px,calc(var(--u)*8),44px);line-height:1;letter-spacing:-.01em;animation:rise .6s .12s cubic-bezier(.2,.8,.2,1) both}
+.offer .ut{font-size:max(9.5px,.36em);line-height:.88;text-align:left}
+.offer .ut span{display:block}
 @keyframes rise{from{opacity:0;transform:translateY(calc(var(--u)*-3))}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 #cta,#cta.j-ready{animation:none!important}
