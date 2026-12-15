@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Wayfair · end card template recommendations · Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap">
+<style>
+/* making-endcards preview engine. AppLovin-styled: white surfaces, near-black ink, black primary
+   buttons, outlined secondary buttons, a lime highlighter accent for the current selection.
+   Layout: fixed top bar, folder tree on the left, card viewer on the right. */
+:root{
+  --bg:#FFFFFF; --side:#F4F6F9; --line:#E3E7EC; --ink:rgba(0,1,3,.9); --mu:rgba(0,9,21,.62);
+  --hi:#D0F054; --hi-ink:#1A1A1C; --btn:#000103; --btn-ink:#FFFFFF; --hover:#EAEEF2; --warn:#C2410C;
+  --f:Inter,"Inter Fallback",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --m:"Geist Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 var(--f);display:grid;grid-template-rows:64px 1fr;grid-template-columns:280px 1fr;grid-template-areas:"top top" "side main";overflow:hidden}
+button,select,input{font:inherit;color:inherit}
+/* top bar */
+.top{grid-area:top;display:flex;align-items:center;gap:16px;padding:0 20px;border-bottom:1px solid var(--line);background:var(--bg);min-width:0}
+.brand{display:flex;align-items:center;gap:10px;min-width:120px;flex:1 1 auto}
+.brand svg{height:22px;width:auto;flex:none;color:var(--ink)}
+.brand .div{width:1px;height:22px;background:var(--line);flex:none}
+.brand h1{margin:0;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand h1 span{color:var(--mu);font-weight:500}
+.tools{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:nowrap;flex:0 1 auto;min-width:0}
+#ev{max-width:240px;text-overflow:ellipsis}
+.ctl{display:flex;align-items:center;gap:6px}
+.ctl label{font-size:12px;font-weight:500;color:var(--mu);white-space:nowrap}
+select,input[type=datetime-local]{height:36px;border:1px solid #CDD3DA;border-radius:8px;background:var(--bg);padding:0 12px;font-size:13.5px;font-weight:500;transition:border-color .15s,box-shadow .15s}
+select:hover,input[type=datetime-local]:hover{border-color:#9AA3AE}
+select:focus,input[type=datetime-local]:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(0,1,3,.08)}
+select{padding-right:28px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 15px) 15px,calc(100% - 10px) 15px;background-size:5px 5px;background-repeat:no-repeat}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 16px;border-radius:8px;border:0;background:#EEF1F5;color:var(--ink);font-weight:600;font-size:13.5px;letter-spacing:-.005em;cursor:pointer;white-space:nowrap;transition:background .15s,transform .1s}
+.btn svg{width:15px;height:15px;flex:none}
+.btn:hover{background:#E2E6EC}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--btn);color:var(--btn-ink)}
+.btn.primary:hover{background:#2A2B30}
+.btn.on{background:var(--ink);color:var(--bg)}
+.btn.on:hover{background:#2A2B30}
+.btn.sm{height:32px;padding:0 12px;font-size:12.5px}
+.btn.ghost{background:transparent;color:var(--mu);height:30px;padding:0 10px;font-size:12.5px;font-weight:600}
+.btn.ghost:hover{background:#EEF1F5;color:var(--ink)}
+.clock{font:500 12.5px/1.2 var(--m);background:var(--side);border-radius:8px;padding:8px 10px;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.clock i{width:7px;height:7px;border-radius:50%;background:#2EA043;display:inline-block}
+.clock.custom i{background:var(--warn)}
+/* sidebar */
+.side{grid-area:side;background:var(--side);border-right:1px solid var(--line);overflow:auto;padding:14px 10px 24px}
+.side h2{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:2px 10px 10px}
+.tree ul{list-style:none;margin:0;padding:0}
+.tree ul ul{padding-left:14px;margin-left:9px;border-left:1px solid var(--line)}
+.node{display:flex;align-items:center;gap:7px;width:100%;text-align:left;border:0;background:none;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13.5px;color:var(--ink)}
+.node:hover{background:var(--hover)}
+.node.sel{background:var(--bg);box-shadow:0 0 0 1.5px var(--ink) inset;font-weight:600}
+.node .tw{width:14px;flex:none;color:var(--mu);font-size:10px;transition:transform .15s}
+.node.open .tw{transform:rotate(90deg)}
+.node .ic{flex:none;width:16px;height:16px;color:var(--mu)}
+.node .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.node .ct{flex:none;font:500 11.5px var(--m);color:var(--mu);background:var(--bg);border-radius:6px;padding:1px 6px}
+.node.sel .ct{background:var(--hi);color:var(--hi-ink)}
+.node.file{font-size:12.5px;color:var(--mu)}
+.node.file.sel{color:var(--ink)}
+.collapsed>ul{display:none}
+/* viewer */
+.main{grid-area:main;overflow:auto;padding:22px 28px 80px;min-width:0}
+.vh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.crumb{font-size:13px;color:var(--mu)}
+.crumb b{color:var(--ink);font-weight:600}
+.vh h2{margin:4px 0 0;font-size:26px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+.vh h2 mark{background:linear-gradient(transparent 58%,var(--hi) 58%,var(--hi) 92%,transparent 92%);color:inherit;padding:0 2px}
+.vt{display:flex;align-items:center;gap:8px}
+.seg{display:inline-flex;gap:2px;padding:3px;background:#EEF1F5;border-radius:10px}
+.seg button{border:0;background:transparent;height:26px;min-width:30px;padding:0 9px;border-radius:7px;font-size:12.5px;font-weight:600;color:var(--mu);cursor:pointer;transition:background .15s,color .15s}
+.seg button:hover{color:var(--ink)}
+
+.seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(0,16,38,.12),0 0 0 1px rgba(0,16,38,.06)}
+.sec{margin-top:26px}
+.sec h3{font-size:13px;font-weight:600;color:var(--mu);margin:0 0 14px;display:flex;align-items:center;gap:8px}
+.sec h3 b{color:var(--ink);font-weight:600}
+.sec h3 em{font:500 11.5px var(--m);font-style:normal;background:var(--side);border-radius:6px;padding:1px 6px}
+.grid{display:flex;flex-wrap:wrap;gap:28px 24px}
+.card{flex:none;display:flex;flex-direction:column;gap:9px}
+.cn{font-size:12.5px;font-weight:600;line-height:1.3;display:flex;flex-wrap:wrap;gap:4px 5px;align-items:center;align-content:flex-start;height:36px;overflow:hidden}
+.cn span{word-break:break-word}
+.tag{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:5px;padding:2px 6px;background:var(--side);color:var(--mu)}
+.tag.offer{background:var(--hi);color:var(--hi-ink)}
+.tag.date{background:#E4ECFF;color:#2348B8}
+.cr{display:flex;justify-content:center}
+.empty{color:var(--mu);padding:60px 0;text-align:center}
+/* phone */
+.ph{position:relative;border-radius:16.5% / 7.6%;background:linear-gradient(150deg,#5a5a60 0%,#26262a 22%,#18181b 50%,#2c2c31 78%,#4c4c52 100%);padding:9px;box-shadow:inset 0 0 0 1.5px #7a7a82,inset 0 0 0 4px #0b0b0d,0 14px 30px rgba(0,16,38,.18)}
+.ph::before{content:"";position:absolute;left:-3px;top:13%;width:3px;height:44%;background:linear-gradient(#45454b,#45454b) 0 0/100% 6%,linear-gradient(#45454b,#45454b) 0 16%/100% 12%,linear-gradient(#45454b,#45454b) 0 33%/100% 12%;background-repeat:no-repeat;border-radius:2px 0 0 2px}
+.ph::after{content:"";position:absolute;right:-3px;top:27%;width:3px;height:14%;background:#45454b;border-radius:0 2px 2px 0}
+.sc{border-radius:14% / 6.4%;overflow:hidden;position:relative;background:#000}
+.sc iframe{border:0;position:absolute;left:0;top:0;transform-origin:0 0;background:#000}
+.isl{position:absolute;left:50%;top:calc(9px + 1.3%);transform:translateX(-50%);width:30%;height:3.4%;min-height:8px;background:#000;border-radius:99px;z-index:3;pointer-events:none}
+.hb{position:absolute;left:50%;bottom:calc(9px + 1.1%);transform:translateX(-50%);width:34%;height:4px;background:#fff;border-radius:9px;z-index:3;pointer-events:none;mix-blend-mode:difference}
+.sz{position:absolute;left:9px;right:9px;z-index:2;pointer-events:none;display:none;background:repeating-linear-gradient(135deg,rgba(255,70,40,.30) 0 6px,rgba(255,70,40,.12) 6px 12px);border:1px dashed rgba(255,70,40,.95)}
+body.safe .sz{display:block}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(24px);background:var(--btn);color:var(--btn-ink);padding:11px 18px;border-radius:10px;font-weight:600;font-size:13.5px;opacity:0;transition:all .25s;z-index:30;pointer-events:none;display:flex;gap:8px;align-items:center}
+#toast b{background:var(--hi);color:var(--hi-ink);border-radius:5px;padding:1px 6px;font-size:11.5px}
+#toast.on{opacity:1;transform:translateX(-50%)}
+:focus-visible{outline:2px solid #0066FF;outline-offset:2px}
+@media (max-width:1100px){.ctl label{display:none}}
+@media (max-width:860px){body{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;grid-template-areas:"top" "side" "main";overflow:auto}.top{flex-wrap:wrap;padding:10px 16px;height:auto}.tools{margin-left:0;flex-wrap:wrap}.side{max-height:38vh;border-right:0;border-bottom:1px solid var(--line)}.main{overflow:visible;padding:18px 16px 60px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 126.3 24" aria-label="AppLovin" role="img"><g transform="translate(0 1.2) scale(0.3)" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M40 0C45.5228 0 50 4.47715 50 10C50 12.6757 48.9469 15.1038 47.2354 16.8984L67.5762 52.2969C68.3523 52.1036 69.164 52 70 52C75.5228 52 80 56.4772 80 62C80 67.5228 75.5228 72 70 72C64.4772 72 60 67.5228 60 62C60 60.9168 60.1736 59.8743 60.4922 58.8975C59.6591 58.6335 58.6272 58.3339 57.3984 58.0352C53.5037 57.0882 47.6325 56.1201 39.9043 56.1201C32.1767 56.1202 26.3067 57.0882 22.4121 58.0352C21.2657 58.3139 20.2905 58.5934 19.4883 58.8438C19.8183 59.8362 20 60.8967 20 62C20 67.5228 15.5228 72 10 72C4.47715 72 0 67.5228 0 62C0 56.4772 4.47715 52 10 52C10.7711 52 11.5212 52.0897 12.2422 52.2549L32.7041 16.8359C31.0279 15.0477 30 12.6444 30 10C30 4.47715 34.4772 0 40 0ZM10 58C7.79086 58 6 59.7909 6 62C6 64.2091 7.79086 66 10 66C12.2091 66 14 64.2091 14 62C14 59.7909 12.2091 58 10 58ZM70 58C67.7909 58 66 59.7909 66 62C66 64.2091 67.7909 66 70 66C72.2091 66 74 64.2091 74 62C74 59.7909 72.2091 58 70 58ZM18.8779 52.7617C19.519 52.5791 20.2248 52.3922 20.9941 52.2051C25.3248 51.1521 31.6709 50.1202 39.9043 50.1201C48.1381 50.1201 54.4856 51.1521 58.8164 52.2051C59.5808 52.3909 60.2822 52.5773 60.9199 52.7588L41.9824 19.8027C41.3416 19.9316 40.6788 20 40 20C39.2904 20 38.5984 19.9247 37.9307 19.7842L18.8779 52.7617ZM40 6C37.7909 6 36 7.79086 36 10C36 12.2091 37.7909 14 40 14C42.2091 14 44 12.2091 44 10C44 7.79086 42.2091 6 40 6Z"></path></g><g transform="translate(33 3.67) scale(0.3)" fill="currentColor"><path d="M295.475 13.299C304.556 13.299 310.204 20.02 310.204 29.5295V52.767H302.268V31.174C302.268 24.167 299.193 20.449 293.402 20.449C287.324 20.449 283.034 25.311 283.034 32.1035V52.767H275.098V14.157H280.603L282.176 19.591C285.036 15.6585 289.827 13.299 295.475 13.299Z"></path><path d="M258.613 8.2225V0H266.764V8.2225H258.613ZM258.756 52.767V14.157H266.693V52.767H258.756Z"></path><path d="M246.734 14.157H254.885L239.012 52.767H231.79L215.488 14.157H223.854L235.437 42.8285L246.734 14.157Z"></path><path d="M195.279 53.768C183.41 53.768 174.615 45.1165 174.615 33.462C174.615 21.8075 183.41 13.2275 195.279 13.2275C207.076 13.2275 215.871 21.879 215.871 33.462C215.871 45.1165 207.076 53.768 195.279 53.768ZM195.279 46.189C202.572 46.189 207.791 40.898 207.791 33.462C207.791 26.0975 202.572 20.8065 195.279 20.8065C187.914 20.8065 182.695 26.0975 182.695 33.462C182.695 40.898 187.914 46.189 195.279 46.189Z"></path><path d="M153.521 45.1165H174.328V52.767H145.37V2.717H153.521V45.1165Z"></path><path d="M119.513 13.2275C131.024 13.2275 139.533 21.879 139.533 33.462C139.533 45.045 131.024 53.768 119.513 53.768C114.508 53.768 110.075 52.052 106.714 49.1205V66.638H98.7778V14.157H104.069L105.57 18.9475C109.074 15.3725 113.936 13.2275 119.513 13.2275ZM118.869 46.189C126.162 46.189 131.453 40.755 131.453 33.462C131.453 26.2405 126.162 20.8065 118.869 20.8065C111.576 20.8065 106.214 26.2405 106.214 33.462C106.214 40.755 111.576 46.189 118.869 46.189Z"></path><path d="M73.0769 13.2275C84.5884 13.2275 93.0969 21.879 93.0969 33.462C93.0969 45.045 84.5884 53.768 73.0769 53.768C68.0719 53.768 63.6389 52.052 60.2784 49.1205V66.638H52.3419V14.157H57.6329L59.1344 18.9475C62.6379 15.3725 67.4999 13.2275 73.0769 13.2275ZM72.4334 46.189C79.7264 46.189 85.0174 40.755 85.0174 33.462C85.0174 26.2405 79.7264 20.8065 72.4334 20.8065C65.1404 20.8065 59.7779 26.2405 59.7779 33.462C59.7779 40.755 65.1404 46.189 72.4334 46.189Z"></path><path d="M39.611 52.767L35.321 41.899H12.9415L8.723 52.767H0L20.0915 2.717H27.8135L48.5485 52.767H39.611ZM24.0955 13.442L15.8015 34.5345H32.461L24.0955 13.442Z"></path></g></svg>
+    <span class="div"></span>
+    <h1>Wayfair · end card template recommendations <span>· Preview</span></h1>
+  </div>
+  <div class="tools">
+    <div class="ctl" id="evWrap" hidden><label for="ev">Event</label><select id="ev"></select></div>
+    <div class="ctl" id="dtWrap" hidden><label for="dt">Date &amp; time</label><input type="datetime-local" id="dt" step="1"><button class="btn primary" id="dtGo">Show</button></div>
+    <div class="clock" id="clock" hidden title="The clock every card sees. It keeps moving from the chosen moment."><i></i><span id="clockTxt"></span></div>
+  </div>
+</header>
+<nav class="side" aria-label="Folders"><h2>Folders</h2><div class="tree" id="tree"></div></nav>
+<main class="main" id="main">
+  <div class="vh">
+    <div><div class="crumb" id="crumb"></div><h2 id="vtitle"></h2></div>
+    <div class="vt">
+      <div class="seg" role="group" aria-label="Card size"><button data-s="0">S</button><button data-s="1">M</button><button data-s="2">L</button></div>
+      <button class="btn sm" id="safeBtn" aria-pressed="false">Safe zones</button>
+      <button class="btn sm" id="replayAll"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.75 8a5.25 5.25 0 1 0 1.6-3.77"/><path d="M2.6 2.3v2.6h2.6"/></svg>Replay all</button>
+    </div>
+  </div>
+  <div id="view"></div>
+</main>
+<div id="toast"></div>
+<script>
+(function(){
+var D={"title": "Wayfair · end card template recommendations", "cards": [{"path": "1 Evergreen/1 Current approved/wayfair_acslanot_sip_20250223_06_charlotte_product_carousel_human_unique.html", "name": "Current · product carousel, free delivery", "dynamic": null, "badge": "Current approved", "h": "<\!--SRC:wayfair_acslanot_sip_20250223_06_charlotte_product_carousel_human_unique.html-->"}, {"path": "1 Evergreen/1 Current approved/wayfair_acslanot_sip_20261016_09_lingyun_product_carousel_human_none_none.html", "name": "Current · product video, up to 70% off", "dynamic": null, "badge": "Current approved", "h": "<\!--SRC:wayfair_acslanot_sip_20261016_09_lingyun_product_carousel_human_none_none.html-->"}, {"path": "1 Evergreen/1 Current approved/wayfair_colanot_sip_20250925_13_haley_stream.html", "name": "Current · product stream", "dynamic": null, "badge": "Current approved", "h": "<\!--SRC:wayfair_colanot_sip_20250925_13_haley_stream.html-->"}, {"path": "1 Evergreen/2 New - single product/Wayfair_Evergreen_Davey_Hotspots_Static_02.html", "name": "02 · Tap the hotspots", "dynamic": null, "badge": "New", "h": "<\!--SRC:Wayfair_Evergreen_Davey_Hotspots_Static_02.html-->"}, {"path": "1 Evergreen/2 New - single product/Wayfair_Evergreen_Hertford_RatingsHero_Static_01.html", "name": "01 · Ratings hero · popular for a reason", "dynamic": null, "badge": "New", "h": "<\!--SRC:Wayfair_Evergreen_Hertford_RatingsHero_Static_01.html-->"}, {"path": "1 Evergreen/2 New - single product/Wayfair_Evergreen_RoundCoffeeTable_PriceFlip_Static_04.html", "name": "04 · Flip the price tag", "dynamic": null, "badge": "New", "h": "<\!--SRC:Wayfair_Evergreen_RoundCoffeeTable_PriceFlip_Static_04.html-->"}, {"path": "1 Evergreen/2 New - single product/Wayfair_Evergreen_Westwick_ColorBlock_Static_03.html", "name": "03 · Color block cutout", "dynamic": null, "badge": "New", "h": "<\!--SRC:Wayfair_Evergreen_Westwick_ColorBlock_Static_03.html-->"}, {"path": "1 Evergreen/3 New - multi product/Wayfair_Evergreen_Chairs_ThisOrThat_Static_07.html", "name": "07 · This or that · which chair are you?", "dynamic": null, "badge": "New", "h": "<\!--SRC:Wayfair_Evergreen_Chairs_ThisOrThat_Static_07.html-->"}, {"path": "1 Evergreen/3 New - multi product/Wayfair_Evergreen_LivingRoom_ShopTheRoom_Static_05.html", "name": "05 · Shop the room · bento grid", "dynamic": null, "badge": "New", "h": "<\!--SRC:Wayfair_Evergreen_LivingRoom_ShopTheRoom_Static_05.html-->"}, {"path": "1 Evergreen/3 New - multi product/Wayfair_Evergreen_LivingRoom_SpinMatch_Static_08.html", "name": "08 · Spin for your match", "dynamic": null, "badge": "New", "h": "<\!--SRC:Wayfair_Evergreen_LivingRoom_SpinMatch_Static_08.html-->"}, {"path": "1 Evergreen/3 New - multi product/Wayfair_Evergreen_TopRated_SwipeCarousel_Static_06.html", "name": "06 · Swipe carousel · fan faves", "dynamic": null, "badge": "New", "h": "<\!--SRC:Wayfair_Evergreen_TopRated_SwipeCarousel_Static_06.html-->"}, {"path": "2 Promo/1 Current approved/wayfair_acslanot_sip_20261104_02_emily_product_grid_human_none_blackfriday.html", "name": "Current · Early Black Friday grid", "dynamic": null, "badge": "Current approved", "h": "<\!--SRC:wayfair_acslanot_sip_20261104_02_emily_product_grid_human_none_blackfriday.html-->"}, {"path": "2 Promo/1 Current approved/wayfair_acslanot_sip_20261104_03_emily_product_grid_human_none_blackfriday.html", "name": "Current · Early Black Friday hero + thumbnails", "dynamic": null, "badge": "Current approved", "h": "<\!--SRC:wayfair_acslanot_sip_20261104_03_emily_product_grid_human_none_blackfriday.html-->"}, {"path": "2 Promo/1 Current approved/wayfair_acslanot_sip_20261110_06_emily_product_grid_human_none_cybermonday.html", "name": "Current · Cyber Monday grid", "dynamic": null, "badge": "Current approved", "h": "<\!--SRC:wayfair_acslanot_sip_20261110_06_emily_product_grid_human_none_cybermonday.html-->"}, {"path": "2 Promo/1 Current approved/wayfair_acswinpet_sip_20261026_03_emily_product_grid_human_none_blackfriday.html", "name": "Current · Black Friday live-price grid", "dynamic": null, "badge": "Current approved", "h": "<\!--SRC:wayfair_acswinpet_sip_20261026_03_emily_product_grid_human_none_blackfriday.html-->"}, {"path": "2 Promo/2 New - multi product/Wayfair_Promo_HolidayDealWeek_DealGrid_Static_09.html", "name": "09 · Deal grid · rotating prices", "dynamic": null, "badge": "New", "h": "<\!--SRC:Wayfair_Promo_HolidayDealWeek_DealGrid_Static_09.html-->"}, {"path": "2 Promo/2 New - multi product/Wayfair_Promo_HolidayDealWeek_GiftBoxes_Static_11.html", "name": "11 · Unwrap the gifts", "dynamic": null, "badge": "New", "h": "<\!--SRC:Wayfair_Promo_HolidayDealWeek_GiftBoxes_Static_11.html-->"}, {"path": "2 Promo/2 New - multi product/Wayfair_Promo_HolidayDealWeek_PickYourDeal_Static_14.html", "name": "14 · Pick your department", "dynamic": null, "badge": "New", "h": "<\!--SRC:Wayfair_Promo_HolidayDealWeek_PickYourDeal_Static_14.html-->"}, {"path": "2 Promo/2 New - multi product/Wayfair_Promo_HolidayDealWeek_PriceDrop_Static_10.html", "name": "10 · Tap to drop the price", "dynamic": null, "badge": "New", "h": "<\!--SRC:Wayfair_Promo_HolidayDealWeek_PriceDrop_Static_10.html-->"}, {"path": "2 Promo/2 New - multi product/Wayfair_Promo_HolidayDealWeek_ScratchReveal_Static_12.html", "name": "12 · Scratch to reveal", "dynamic": null, "badge": "New", "h": "<\!--SRC:Wayfair_Promo_HolidayDealWeek_ScratchReveal_Static_12.html-->"}, {"path": "2 Promo/2 New - multi product/Wayfair_Promo_HolidayDealWeek_SwipeDeck_Static_13.html", "name": "13 · Swipe deck", "dynamic": null, "badge": "New", "h": "<\!--SRC:Wayfair_Promo_HolidayDealWeek_SwipeDeck_Static_13.html-->"}], "assets": [], "events": [], "tz": "", "showFiles": true, "playOnView": false};
+var CARDS=D.cards, AS=D.assets, EV=D.events||[], TZ=D.tz||"";
+var DEV=[390,844,47,34];                       /* iPhone 390x844, safe top/bottom */
+var SIZES=[220,268,320];
+var S={sel:"", size:1, start:null};           /* start: preview-clock start (UTC ms) or null for live */
+var $=function(s){return document.querySelector(s)};
+function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+
+/* ---------- time helpers (wall time in the batch timezone <-> UTC ms) ---------- */
+function parts(ms){var f=new Intl.DateTimeFormat("en-US",{timeZone:TZ||undefined,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"});var o={};f.formatToParts(new Date(ms)).forEach(function(p){o[p.type]=p.value});return o}
+function wallToMs(str){ /* "YYYY-MM-DDTHH:MM[:SS]" in TZ (or viewer local) */
+  var m=str.match(/(\d+)-(\d+)-(\d+)T(\d+):(\d+)(?::(\d+))?/);if(!m)return null;
+  var want=Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0));
+  if(!TZ)return new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0)).getTime();
+  var g=want;for(var i=0;i<3;i++){var p=parts(g);var shown=Date.UTC(+p.year,p.month-1,+p.day,+p.hour,+p.minute,+p.second);g+=want-shown}return g}
+function msToWall(ms){var p=parts(ms);return p.year+"-"+p.month+"-"+p.day+"T"+p.hour+":"+p.minute+":"+p.second}
+function nowMs(){return S.start==null?Date.now():S.start+(performance.now()-S.t0)}
+function fmtClock(ms){return new Intl.DateTimeFormat("en-US",{timeZone:TZ||undefined,weekday:"short",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23",timeZoneName:"short"}).format(new Date(ms))}
+
+/* ---------- card document: clock shim + mraid stub injected first ---------- */
+function shim(k){
+  var start=S.start==null?"null":String(nowMs());
+  return "<script>(function(){var R=Date,S0="+start+",P0=R.now();if(S0!==null){var off=S0-P0;"+
+    "function D(){var a=arguments;if(!(this instanceof D))return new R(R.now()+off).toString();if(a.length===0)return new R(R.now()+off);"+
+    "return new(Function.prototype.bind.apply(R,[null].concat([].slice.call(a))))()}"+
+    "D.prototype=R.prototype;D.now=function(){return R.now()+off};D.UTC=R.UTC;D.parse=R.parse;window.Date=D;"+
+    "window.__PREVIEW_NOW=function(){return R.now()+off}}"+
+    "var L={};window.mraid={getState:function(){return'default'},isViewable:function(){return true},getVersion:function(){return'3.0'},"+
+    "addEventListener:function(e,f){(L[e]=L[e]||[]).push(f)},removeEventListener:function(e,f){L[e]=(L[e]||[]).filter(function(x){return x!==f})},"+
+    "open:function(u){parent.postMessage({t:'ecs-click',k:"+k+"},'*')},close:function(){}};"+
+    "window.open=function(){parent.postMessage({t:'ecs-click',k:"+k+",w:1},'*');return null};"+
+    /* audio solo: track every AudioContext and media element so the preview can silence this card */
+    "var AC=window.AudioContext||window.webkitAudioContext,acs=[],held=[];if(AC){var Wr=function(a){var c=a===undefined?new AC():new AC(a);acs.push(c);return c};Wr.prototype=AC.prototype;window.AudioContext=Wr;window.webkitAudioContext=Wr}"+
+    "window.__pvMute=function(m){var J=window.J;if(m){if(J&&J.sound&&J.sound.pause)J.sound.pause();acs.forEach(function(c){if(c.state==='running')c.suspend()});"+
+    "[].forEach.call(document.querySelectorAll('audio,video'),function(v){if(!v.paused&&!v.muted){held.push(v);v.pause()}})}"+
+    "else{if(J&&J.sound&&J.sound.play)J.sound.play();else acs.forEach(function(c){if(c.state==='suspended')c.resume()});held.forEach(function(v){v.play().catch(function(){})});held=[]}};"+
+        "})();<\/script>";
+}
+function doc(k){
+  var c0=CARDS[k];if(/^<\!--SRC:/.test(c0.h)){var x=new XMLHttpRequest();x.open("GET",encodeURIComponent(c0.h.slice(8,-3)),false);x.send();c0.h=x.status===200?x.responseText.replace(/<script[^>]*src=["']mraid\.js["'][^>]*>\s*<\/script>/i,""):"<body style='font:14px sans-serif;padding:20px'>Could not load card</body>";}var h=CARDS[k].h.replace(/@@A(\d+)@@/g,function(m,i){return AS[+i]});
+  var s=shim(k);
+  if(/<head[^>]*>/i.test(h))return h.replace(/<head[^>]*>/i,function(m){return m+s});
+  return s+h;
+}
+
+/* ---------- folder tree ---------- */
+var ROOT={name:D.title,path:"",kids:{},files:[]};
+CARDS.forEach(function(c,k){var segs=c.path.split("/");var n=ROOT;for(var i=0;i<segs.length-1;i++){var p=segs.slice(0,i+1).join("/");n=n.kids[segs[i]]||(n.kids[segs[i]]={name:segs[i],path:p,kids:{},files:[]})}n.files.push(k)});
+function count(n){var c=n.files.length;for(var k in n.kids)c+=count(n.kids[k]);return c}
+function under(path){return CARDS.map(function(c,k){return k}).filter(function(k){var p=CARDS[k].path;return !path||p===path||p.indexOf(path+"/")===0})}
+var FOLDER='<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.75 4.25a1 1 0 0 1 1-1h3.4l1.5 1.6h5.6a1 1 0 0 1 1 1v6.9a1 1 0 0 1-1 1H2.75a1 1 0 0 1-1-1z"/></svg>';
+var FILE='<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.6"/><path d="M6.8 12.2h2.4"/></svg>';
+var collapsed={};
+function nice(s){return String(s).replace(/_+/g," ")}
+function nodeBtn(label,path,cnt,isFile,hasKids){
+  var b=el("button","node"+(isFile?" file":"")+(S.sel===path?" sel":""));b.type="button";
+  var tw=el("span","tw",hasKids?"▶":"");if(hasKids&&!collapsed[path])b.classList.add("open");
+  b.title=label;b.appendChild(tw);b.insertAdjacentHTML("beforeend",isFile?FILE:FOLDER);b.appendChild(el("span","nm",label));
+  if(!isFile)b.appendChild(el("span","ct",String(cnt)));
+  b.onclick=function(e){if(hasKids&&e.target===tw){collapsed[path]=!collapsed[path];renderTree();return}
+    if(hasKids&&S.sel===path){collapsed[path]=!collapsed[path]}select(path)};
+  return b}
+function branch(n,depth){
+  var li=el("li");var kids=Object.keys(n.kids); /* card order, matching the viewer */var showFiles=D.showFiles!==false;
+  var hasKids=kids.length>0||(showFiles&&n.files.length>0&&depth>0)||(showFiles&&depth===0&&n.files.length>0);
+  li.appendChild(nodeBtn(n.path?nice(n.name):n.name,n.path,count(n),false,hasKids));
+  if(collapsed[n.path])li.className="collapsed";
+  var ul=el("ul");kids.forEach(function(k){ul.appendChild(branch(n.kids[k],depth+1))});
+  if(showFiles)n.files.forEach(function(k){var f=el("li");var lab=CARDS[k].name,pre=nice(n.name)+":";if(n.path&&lab.toLowerCase().indexOf(pre.toLowerCase())===0)lab=lab.slice(pre.length).trim();f.appendChild(nodeBtn(lab,CARDS[k].path,1,true,false));ul.appendChild(f)});
+  if(ul.children.length)li.appendChild(ul);return li}
+function renderTree(){var t=$("#tree");t.textContent="";var ul=el("ul");ul.appendChild(branch(ROOT,0));t.appendChild(ul)}
+
+/* ---------- viewer ---------- */
+/* cards load when near the viewport; with playOnView they load (and restart) only when mostly visible,
+   so autoplay cards are seen from their first frame */
+var POV=!!D.playOnView,BLANK="<!doctype html><body style='background:#000'>";
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var f=e.target;
+  var show=POV?e.intersectionRatio>=0.55:e.isIntersecting,hide=POV?e.intersectionRatio===0:!e.isIntersecting;
+  if(show){if(!f.dataset.on){f.dataset.on="1";f.srcdoc=doc(+f.dataset.k)}}
+  else if(hide&&f.dataset.on){delete f.dataset.on;f.srcdoc=BLANK}})},POV?{threshold:[0,0.55]}:{rootMargin:"400px"});
+function phone(k){
+  var W=SIZES[S.size],sc=W/DEV[0],H=Math.round(DEV[1]*sc);
+  var c=el("div","card");c.style.width=(W+18)+"px";
+  var cn=el("div","cn");var dyn=CARDS[k].dynamic;
+  if(dyn==="offer")cn.appendChild(el("span","tag offer","Dynamic offer"));else if(dyn==="date")cn.appendChild(el("span","tag date","Dynamic date"));
+  if(CARDS[k].badge)cn.appendChild(el("span","tag",CARDS[k].badge));
+  var nm=el("span",null,CARDS[k].name);nm.title=CARDS[k].path;cn.appendChild(nm);c.appendChild(cn);
+  var ph=el("div","ph"),s=el("div","sc");s.style.width=W+"px";s.style.height=H+"px";
+  var f=el("iframe");f.title=CARDS[k].name;f.style.width=DEV[0]+"px";f.style.height=DEV[1]+"px";f.style.transform="scale("+sc+")";f.dataset.k=k;
+  f.setAttribute("sandbox","allow-scripts allow-same-origin");
+  f.onload=function(){if(f.dataset.on&&f.contentWindow)try{f.contentWindow.document.addEventListener("pointerdown",function(){soloAudio(f)},true);}catch(x){}if(f.dataset.on&&f.contentWindow)try{f.contentWindow.addEventListener("wheel",function(ev){var m=$("#main");if(getComputedStyle(m).overflowY==="auto")m.scrollBy(ev.deltaX,ev.deltaY);else window.scrollBy(ev.deltaX,ev.deltaY)},{passive:true})}catch(x){}};
+  s.appendChild(f);ph.appendChild(s);ph.appendChild(el("div","isl"));ph.appendChild(el("div","hb"));
+  var zt=el("div","sz");zt.style.top="9px";zt.style.height=Math.round(DEV[2]*sc)+"px";ph.appendChild(zt);
+  var zb=el("div","sz");zb.style.bottom="9px";zb.style.height=Math.round(DEV[3]*sc)+"px";ph.appendChild(zb);
+  c.appendChild(ph);
+  var cr=el("div","cr");var rb=el("button","btn ghost");rb.type="button";rb.innerHTML='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.75 8a5.25 5.25 0 1 0 1.6-3.77"/><path d="M2.6 2.3v2.6h2.6"/></svg>';rb.appendChild(document.createTextNode("Replay"));rb.onclick=function(){reload(f)};cr.appendChild(rb);
+  c.appendChild(cr);
+  io.observe(f);return c}
+/* only the card last touched may make sound: silence every other card, let this one play.
+   A press anywhere outside the cards silences them all (presses inside a card never reach this document). */
+function soloAudio(cur){document.querySelectorAll(".sc iframe").forEach(function(o){try{var w=o.contentWindow;if(w&&w.__pvMute)w.__pvMute(o!==cur)}catch(x){}})}
+document.addEventListener("pointerdown",function(){soloAudio(null)},true);
+function reload(f){f.srcdoc="<!doctype html><body style='background:#000'>";setTimeout(function(){f.dataset.on="1";f.srcdoc=doc(+f.dataset.k)},50)}
+function renderView(){
+  var v=$("#view");v.textContent="";io.disconnect();
+  var ks=under(S.sel);var segs=S.sel?S.sel.split("/"):[];
+  var cr=$("#crumb");cr.textContent="";var b=el("b",null,D.title);cr.appendChild(b);segs.forEach(function(s){cr.appendChild(document.createTextNode(" / "));cr.appendChild(el("span",null,nice(s)))});
+  var isFile=ks.length===1&&CARDS[ks[0]].path===S.sel;
+  var t=$("#vtitle");t.textContent="";var mk=el("mark",null,isFile?CARDS[ks[0]].name:(segs.length?nice(segs[segs.length-1]):"All cards"));t.appendChild(mk);
+  t.appendChild(document.createTextNode(isFile?"":" · "+ks.length+(ks.length===1?" card":" cards")));
+  if(!ks.length){v.appendChild(el("div","empty","No cards in this folder."));updateTools([]);return}
+  /* group by immediate folder so subfolders read as sections */
+  var groups=[],gi={};ks.forEach(function(k){var p=CARDS[k].path.split("/").slice(0,-1).join("/");if(!(p in gi)){gi[p]=groups.length;groups.push({p:p,ks:[]})}groups[gi[p]].ks.push(k)});
+  groups.forEach(function(g){var sec=el("section","sec");
+    if(groups.length>1||g.p!==S.sel){var h=el("h3");var rel=S.sel&&g.p.indexOf(S.sel)===0?g.p.slice(S.sel.length).replace(/^\//,""):g.p;h.appendChild(el("b",null,nice(rel||(segs.length?segs[segs.length-1]:D.title))));h.appendChild(el("em",null,String(g.ks.length)));sec.appendChild(h)}
+    var gr=el("div","grid");g.ks.forEach(function(k){gr.appendChild(phone(k))});sec.appendChild(gr);v.appendChild(sec)});
+  updateTools(ks)}
+function select(path){S.sel=path;renderTree();renderView();$("#main").scrollTop=0}
+
+/* ---------- event picker, date & time, preview clock ---------- */
+var ev=$("#ev"),dt=$("#dt");
+function fill(){ev.textContent="";var o=el("option",null,"Now (live)");o.value="now";ev.appendChild(o);
+  EV.forEach(function(e,i){var op=el("option",null,e.label+(e.note?" · "+e.note:""));op.value=String(i);ev.appendChild(op)});
+  var c=el("option",null,"Custom date & time");c.value="custom";c.hidden=true;ev.appendChild(c)}
+function updateTools(ks){
+  var hasOffer=ks.some(function(k){return CARDS[k].dynamic==="offer"}),hasDate=ks.some(function(k){return CARDS[k].dynamic})||false;
+  $("#evWrap").hidden=!(hasOffer&&EV.length);$("#dtWrap").hidden=!hasDate;$("#clock").hidden=!hasDate}
+function setStart(ms,mode){S.start=ms;S.t0=performance.now();
+  ev.value=mode;$("#clock").classList.toggle("custom",ms!=null);
+  if(ms!=null)dt.value=msToWall(ms).slice(0,19);
+  document.querySelectorAll(".sc iframe").forEach(function(f){if(f.dataset.on)reload(f)})}
+ev.onchange=function(){if(ev.value==="now")setStart(null,"now");else if(ev.value!=="custom"){var e=EV[+ev.value];setStart(wallToMs(e.at),ev.value)}};
+$("#dtGo").onclick=function(){if(!dt.value)return;var ms=wallToMs(dt.value);if(ms!=null)setStart(ms,"custom")};
+dt.addEventListener("keydown",function(e){if(e.key==="Enter")$("#dtGo").click()});
+function tick(){$("#clockTxt").textContent=(S.start==null?"Live · ":"Preview · ")+fmtClock(nowMs())}
+setInterval(tick,500);
+
+/* ---------- size, safe zones, replay all, click toast ---------- */
+document.querySelectorAll(".seg button").forEach(function(b){b.onclick=function(){S.size=+b.dataset.s;document.querySelectorAll(".seg button").forEach(function(x){x.classList.toggle("on",x===b)});renderView()}});
+$("#safeBtn").onclick=function(){var on=document.body.classList.toggle("safe");this.classList.toggle("on",on);this.setAttribute("aria-pressed",String(on))};
+$("#replayAll").onclick=function(){document.querySelectorAll(".sc iframe").forEach(function(f){if(f.dataset.on)reload(f)})};
+window.addEventListener("message",function(e){var d=e.data;if(!d||d.t!=="ecs-click")return;var t=$("#toast");t.textContent="";
+  t.appendChild(el("b",null,d.w?"window.open":"mraid.open()"));t.appendChild(document.createTextNode((CARDS[d.k]?CARDS[d.k].name:"Card")+": click-out fired"));
+  t.className="on";clearTimeout(t._h);t._h=setTimeout(function(){t.className=""},1600)});
+
+fill();document.querySelector('.seg button[data-s="1"]').classList.add("on");
+dt.value=msToWall(Date.now()).slice(0,19);tick();
+renderTree();select("");
+})();
+</script>
+</body>
+</html>
