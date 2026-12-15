@@ -20,10 +20,10 @@ img{-webkit-user-drag:none;pointer-events:none}
 .top{flex:0 0 auto;text-align:center}
 .logo{display:block;width:72px;height:24px;margin:10px auto 8px;color:#393734}
 /* new patient offer bar: the site's own strip (bg-pink #780C28, 64px, Inter 14/20, 600 on the offer and the clock) */
-.npo{display:flex;align-items:center;gap:8px;height:64px;padding:12px 16px;background:#780C28;box-shadow:0 2px 4px rgba(120,90,12,.12);text-align:left}
+.npo{display:flex;align-items:center;justify-content:center;gap:10px;height:64px;padding:12px 16px;background:#780C28;box-shadow:0 2px 4px rgba(120,90,12,.12);text-align:left}
 .npo .mk{flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:#fff;color:#780C28;display:flex;align-items:center;justify-content:center}
 .npo .mk svg{width:28px;height:28px;display:block}
-.npo .nt{font-weight:400;font-size:14px;line-height:20px;letter-spacing:.07px;color:#fff}
+.npo .nt{font-weight:400;font-size:14px;line-height:20px;letter-spacing:.07px;color:#fff;text-align:center}
 .npo .nt span{display:block}.npo b{font-weight:600}
 .npo .clock{font-variant-numeric:tabular-nums}
 .head{padding:12px 18px 0}
@@ -44,9 +44,9 @@ html.done .stage *{pointer-events:none}
 
 .stage{flex-direction:column}
 .deck{position:relative;width:316px;height:290px;touch-action:none}
-.gu{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px}
-.gu img{width:62px;height:auto;display:block}
-.gu span{font-family:'Castoro',Georgia,serif;font-size:17px;line-height:21px;color:#393734}
+.gu{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;width:316px}
+.gu img{width:38px;height:auto;display:block}
+.gu span{font-size:13px;line-height:16px;color:#393734;white-space:nowrap}
 .pc{position:absolute;left:0;top:0;width:316px;height:272px;background:#fff;padding:12px;display:flex;gap:12px;box-shadow:0 2px 10px rgba(57,55,52,.12);transition:transform .35s ease,opacity .35s}
 .pc:nth-child(2){transform:translate(0,7px) scale(.97)}.pc:nth-child(3){transform:translate(0,14px) scale(.94)}
 .pp{width:130px;height:248px;flex:0 0 130px}
