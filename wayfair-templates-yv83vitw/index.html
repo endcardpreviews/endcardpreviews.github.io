@@ -181,7 +181,7 @@ function shim(k){
         "})();<\/script>";
 }
 function doc(k){
-  var c0=CARDS[k];if(/^<\!--SRC:/.test(c0.h)){var x=new XMLHttpRequest();x.open("GET",encodeURIComponent(c0.h.slice(9,-3)),false);x.send();c0.h=x.status===200?x.responseText.replace(/<script[^>]*src=["']mraid\.js["'][^>]*>\s*<\/script>/i,""):"<body style='font:14px sans-serif;padding:20px'>Could not load card</body>";}var h=CARDS[k].h.replace(/@@A(\d+)@@/g,function(m,i){return AS[+i]});
+  var c0=CARDS[k];if(/^<\!--SRC:/.test(c0.h)){var x=new XMLHttpRequest();x.open("GET",encodeURIComponent(c0.h.slice(8,-3)),false);x.send();c0.h=x.status===200?x.responseText.replace(/<script[^>]*src=["']mraid\.js["'][^>]*>\s*<\/script>/i,""):"<body style='font:14px sans-serif;padding:20px'>Could not load card</body>";}var h=CARDS[k].h.replace(/@@A(\d+)@@/g,function(m,i){return AS[+i]});
   var s=shim(k);
   if(/<head[^>]*>/i.test(h))return h.replace(/<head[^>]*>/i,function(m){return m+s});
   return s+h;
